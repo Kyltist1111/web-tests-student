@@ -1,17 +1,20 @@
-import { defineConfig, devices } from '@playwright/test';
-import { baseURL } from './configs/environment.js';
+﻿import { defineConfig, devices } from '@playwright/test';
+import { assertTestboardOrigin } from './configs/environment.js';
 
 export default defineConfig({
   testDir: './tests',
   workers: 1,
   retries: 0,
   forbidOnly: Boolean(process.env.CI),
-  timeout: 30_000,
+  // До двух 30-секундных POST подготовки плюс переходы и UI-проверки.
+  timeout: 120_000,
   expect: { timeout: 10_000 },
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
-    baseURL: baseURL,
-    trace: 'retain-on-failure',
+    baseURL: assertTestboardOrigin(),
+    serviceWorkers: 'block',
+    // Полный trace сохраняет секреты в параметрах и сетевых данных.
+    trace: 'off',
     screenshot: 'only-on-failure',
   },
   projects: [

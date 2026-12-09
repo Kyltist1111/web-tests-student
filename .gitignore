@@ -1,4 +1,4 @@
-node_modules/
+﻿node_modules/
 test-results/
 playwright-report/
 blob-report/
@@ -7,6 +7,8 @@ blob-report/
 !.env.example
 .auth/
 storageState*.json
+storage-state*.json
+auth-state*.json
 playwright/.auth/
 .DS_Store
 *.log
